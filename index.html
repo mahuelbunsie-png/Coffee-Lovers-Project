@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coffee Lovers | CISC 322</title>
+
     <style>
         * {
             margin: 0;
@@ -12,10 +13,15 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: #0a0a0a;
             color: #e0e0e0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Roboto, sans-serif;
             line-height: 1.6;
             letter-spacing: 0.3px;
         }
@@ -44,7 +50,9 @@
             align-items: center;
             justify-content: center;
             padding: 100px 40px;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            background: linear-gradient(
+                135deg, #0a0a0a 0%, #1a1a1a 100%
+            );
             border-bottom: 1px solid #222;
         }
 
@@ -68,14 +76,19 @@
             font-weight: 300;
         }
 
-        /* Container */
+        .hero-subtitle {
+            font-size: 14px !important;
+            color: #888 !important;
+            margin-top: 24px;
+        }
+
+        /* Main Container */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 80px 40px;
         }
 
-        /* Sections */
         section {
             margin-bottom: 100px;
         }
@@ -142,13 +155,15 @@
         }
 
         .carousel-item::before {
-            content: '';
+            content: "";
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, #fff, transparent);
+            background: linear-gradient(
+                90deg, transparent, #fff, transparent
+            );
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -162,11 +177,16 @@
             opacity: 0.3;
         }
 
+        .carousel-item:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
         .carousel-item-label {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #666;
+            color: #888;
             margin-bottom: 12px;
         }
 
@@ -179,24 +199,19 @@
 
         .carousel-item-subtitle {
             font-size: 14px;
-            color: #888;
+            color: #999;
             flex-grow: 1;
         }
 
         .carousel-item-status {
             font-size: 12px;
-            color: #666;
+            color: #aaa;
             margin-top: 16px;
             padding-top: 16px;
             border-top: 1px solid #333;
         }
 
-        .carousel-item:focus-visible {
-            outline: 2px solid #fff;
-            outline-offset: 3px;
-        }
-
-        /* Controls */
+        /* Carousel Buttons */
         .carousel-controls {
             display: flex;
             gap: 12px;
@@ -227,32 +242,12 @@
             background: #333;
         }
 
-        /* Info Grid */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .info-item h4 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #fff;
-        }
-
-        .info-item p {
-            font-size: 14px;
-            color: #888;
-            line-height: 1.7;
-        }
-
         /* Team Section */
         .team-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(
+                auto-fit, minmax(180px, 1fr)
+            );
             gap: 20px;
         }
 
@@ -273,7 +268,7 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #666;
+            color: #888;
             margin-bottom: 10px;
         }
 
@@ -281,6 +276,30 @@
             font-size: 16px;
             font-weight: 600;
             color: #fff;
+        }
+
+        /* About */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(300px, 1fr)
+            );
+            gap: 40px;
+        }
+
+        .info-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .info-item p {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.7;
         }
 
         /* Footer */
@@ -297,7 +316,7 @@
             margin-bottom: 8px;
         }
 
-        /* Responsive */
+        /* Tablet */
         @media (max-width: 768px) {
             .hero h2 {
                 font-size: 36px;
@@ -325,11 +344,14 @@
             }
 
             .team-container {
-                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                grid-template-columns: repeat(
+                    auto-fit, minmax(150px, 1fr)
+                );
                 gap: 16px;
             }
         }
 
+        /* Mobile */
         @media (max-width: 480px) {
             .hero h2 {
                 font-size: 28px;
@@ -358,31 +380,37 @@
                 font-size: 16px;
             }
         }
-
-        html {
-            scroll-behavior: smooth;
-        }
     </style>
 </head>
 
 <body>
+
+    <!-- HEADER -->
     <header>
         <h1>Coffee Lovers</h1>
     </header>
 
+    <!-- HERO -->
     <section class="hero">
         <div class="hero-content">
             <h2>Coffee Lovers</h2>
+
             <p>CISC 322 · Architecture of WezTerm</p>
-            <p style="font-size: 14px; color: #666; margin-top: 24px;">
-                Group 20 · Assignment 1 &amp; 2 reports, presentation slides, and videos
+
+            <p class="hero-subtitle">
+                Group 20 · Assignments 1, 2 &amp; 3
+                <br>
+                Reports, presentation slides, and videos
             </p>
         </div>
     </section>
 
-    <div class="container">
+    <main class="container">
 
-        <!-- Reports Section -->
+        <!-- =================================== -->
+        <!-- REPORTS -->
+        <!-- =================================== -->
+
         <section>
             <div class="section-header">
                 <h3>Reports</h3>
@@ -392,45 +420,83 @@
             <div class="carousel-container">
                 <div class="carousel" id="reportsCarousel">
 
-                    <!-- Assignment 1 Report -->
+                    <!-- A1 REPORT -->
                     <a class="carousel-item"
                        href="assets/WezTerm_A1_Report.pdf"
                        target="_blank"
                        rel="noopener noreferrer">
+
                         <div>
                             <div class="carousel-item-label">
                                 Assignment 01 · PDF
                             </div>
+
                             <div class="carousel-item-title">
                                 Conceptual Architecture of WezTerm
                             </div>
+
                             <div class="carousel-item-subtitle">
-                                Read our analysis of WezTerm's components,
-                                data flow, concurrency, and architectural decisions.
+                                Read our analysis of WezTerm's
+                                components, data flow, concurrency,
+                                and architectural decisions.
                             </div>
                         </div>
+
                         <div class="carousel-item-status">
                             View report ↗
                         </div>
                     </a>
 
-                    <!-- Assignment 2 Report -->
+                    <!-- A2 REPORT -->
                     <a class="carousel-item"
                        href="assets/A2%20Concrete%20Architecture%20WezTerm%20Report.pdf"
                        target="_blank"
                        rel="noopener noreferrer">
+
                         <div>
                             <div class="carousel-item-label">
                                 Assignment 02 · PDF
                             </div>
+
                             <div class="carousel-item-title">
                                 Concrete Architecture of WezTerm
                             </div>
+
                             <div class="carousel-item-subtitle">
-                                Read our architecture recovery, reflexion analysis,
-                                Multiplexer deep dive, and sequence diagrams.
+                                Read our architecture recovery,
+                                reflexion analysis, Multiplexer
+                                deep dive, and sequence diagrams.
                             </div>
                         </div>
+
+                        <div class="carousel-item-status">
+                            View report ↗
+                        </div>
+                    </a>
+
+                    <!-- A3 REPORT -->
+                    <a class="carousel-item"
+                       href="assets/WezTerm_A3_Enhancement_Report.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div>
+                            <div class="carousel-item-label">
+                                Assignment 03 · PDF
+                            </div>
+
+                            <div class="carousel-item-title">
+                                Enhancement Architecture of WezTerm
+                            </div>
+
+                            <div class="carousel-item-subtitle">
+                                Our proposal for Persistent Session
+                                Save and Restore, including architectural
+                                alternatives, updated diagrams, SAAM
+                                analysis, testing, and risks.
+                            </div>
+                        </div>
+
                         <div class="carousel-item-status">
                             View report ↗
                         </div>
@@ -441,19 +507,24 @@
 
             <div class="carousel-controls">
                 <button class="carousel-btn"
-                    aria-label="Previous report"
-                    onclick="scrollCarousel('reportsCarousel', -1)">
+                        aria-label="Previous report"
+                        onclick="scrollCarousel('reportsCarousel', -1)">
                     &larr;
                 </button>
+
                 <button class="carousel-btn"
-                    aria-label="Next report"
-                    onclick="scrollCarousel('reportsCarousel', 1)">
+                        aria-label="Next report"
+                        onclick="scrollCarousel('reportsCarousel', 1)">
                     &rarr;
                 </button>
             </div>
         </section>
 
-        <!-- Presentation Slides Section -->
+
+        <!-- =================================== -->
+        <!-- PRESENTATION SLIDES -->
+        <!-- =================================== -->
+
         <section>
             <div class="section-header">
                 <h3>Presentation Slides</h3>
@@ -463,45 +534,81 @@
             <div class="carousel-container">
                 <div class="carousel" id="slidesCarousel">
 
-                    <!-- Assignment 1 Slides -->
+                    <!-- A1 SLIDES -->
                     <a class="carousel-item"
                        href="assets/WezTerm_A1_Slides.pptx"
                        download>
+
                         <div>
                             <div class="carousel-item-label">
                                 Assignment 01 · Slides
                             </div>
+
                             <div class="carousel-item-title">
                                 Conceptual Architecture of WezTerm
                             </div>
+
                             <div class="carousel-item-subtitle">
                                 Download the presentation slides,
                                 compatible with Google Slides.
                             </div>
                         </div>
+
                         <div class="carousel-item-status">
                             Download slides ↓
                         </div>
                     </a>
 
-                    <!-- Assignment 2 Slides -->
+                    <!-- A2 SLIDES -->
                     <a class="carousel-item"
                        href="assets/Concrete%20Architecture%20of%20WezTerm%20Presentation.pdf"
                        target="_blank"
                        rel="noopener noreferrer">
+
                         <div>
                             <div class="carousel-item-label">
                                 Assignment 02 · Slides
                             </div>
+
                             <div class="carousel-item-title">
                                 Concrete Architecture of WezTerm
                             </div>
+
                             <div class="carousel-item-subtitle">
-                                View our Assignment 2 presentation covering
-                                the recovered architecture, implementation
-                                findings, and architectural analysis.
+                                View our Assignment 2 presentation
+                                covering the recovered architecture,
+                                implementation findings, and analysis.
                             </div>
                         </div>
+
+                        <div class="carousel-item-status">
+                            View slides ↗
+                        </div>
+                    </a>
+
+                    <!-- A3 SLIDES -->
+                    <a class="carousel-item"
+                       href="assets/WezTerm_A3_Enhancement_Slides.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div>
+                            <div class="carousel-item-label">
+                                Assignment 03 · Slides
+                            </div>
+
+                            <div class="carousel-item-title">
+                                Enhancement Architecture of WezTerm
+                            </div>
+
+                            <div class="carousel-item-subtitle">
+                                View our Assignment 3 presentation
+                                on Persistent Session Save and Restore,
+                                implementation alternatives, architectural
+                                changes, and SAAM evaluation.
+                            </div>
+                        </div>
+
                         <div class="carousel-item-status">
                             View slides ↗
                         </div>
@@ -512,19 +619,24 @@
 
             <div class="carousel-controls">
                 <button class="carousel-btn"
-                    aria-label="Previous presentation"
-                    onclick="scrollCarousel('slidesCarousel', -1)">
+                        aria-label="Previous presentation"
+                        onclick="scrollCarousel('slidesCarousel', -1)">
                     &larr;
                 </button>
+
                 <button class="carousel-btn"
-                    aria-label="Next presentation"
-                    onclick="scrollCarousel('slidesCarousel', 1)">
+                        aria-label="Next presentation"
+                        onclick="scrollCarousel('slidesCarousel', 1)">
                     &rarr;
                 </button>
             </div>
         </section>
 
-        <!-- Videos Section -->
+
+        <!-- =================================== -->
+        <!-- VIDEOS -->
+        <!-- =================================== -->
+
         <section>
             <div class="section-header">
                 <h3>Videos</h3>
@@ -534,45 +646,82 @@
             <div class="carousel-container">
                 <div class="carousel" id="videosCarousel">
 
-                    <!-- Assignment 1 Video -->
+                    <!-- A1 VIDEO -->
                     <a class="carousel-item"
                        href="https://youtu.be/g_ZeLQwuBT0"
                        target="_blank"
                        rel="noopener noreferrer">
+
                         <div>
                             <div class="carousel-item-label">
                                 Assignment 01 · Video
                             </div>
+
                             <div class="carousel-item-title">
                                 Conceptual Architecture Presentation
                             </div>
+
                             <div class="carousel-item-subtitle">
                                 Watch Group 20 explain the conceptual
                                 architecture of WezTerm.
                             </div>
                         </div>
+
                         <div class="carousel-item-status">
                             Watch on YouTube ↗
                         </div>
                     </a>
 
-                    <!-- Assignment 2 Video -->
+                    <!-- A2 VIDEO -->
                     <a class="carousel-item"
                        href="https://www.youtube.com/watch?v=8CNQ3QeohWY"
                        target="_blank"
                        rel="noopener noreferrer">
+
                         <div>
                             <div class="carousel-item-label">
                                 Assignment 02 · Video
                             </div>
+
                             <div class="carousel-item-title">
                                 Concrete Architecture Presentation
                             </div>
+
                             <div class="carousel-item-subtitle">
-                                Watch Group 20 present its concrete architecture
-                                recovery, Multiplexer analysis, and findings.
+                                Watch Group 20 present its concrete
+                                architecture recovery, Multiplexer
+                                analysis, and findings.
                             </div>
                         </div>
+
+                        <div class="carousel-item-status">
+                            Watch on YouTube ↗
+                        </div>
+                    </a>
+
+                    <!-- A3 VIDEO -->
+                    <a class="carousel-item"
+                       href="https://www.youtube.com/watch?v=Ek8Q8vxNt0k"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div>
+                            <div class="carousel-item-label">
+                                Assignment 03 · Video
+                            </div>
+
+                            <div class="carousel-item-title">
+                                Enhancement Architecture Presentation
+                            </div>
+
+                            <div class="carousel-item-subtitle">
+                                Watch Group 20 present the proposed
+                                Persistent Session Save and Restore
+                                enhancement, architectural alternatives,
+                                and design evaluation.
+                            </div>
+                        </div>
+
                         <div class="carousel-item-status">
                             Watch on YouTube ↗
                         </div>
@@ -583,19 +732,24 @@
 
             <div class="carousel-controls">
                 <button class="carousel-btn"
-                    aria-label="Previous video"
-                    onclick="scrollCarousel('videosCarousel', -1)">
+                        aria-label="Previous video"
+                        onclick="scrollCarousel('videosCarousel', -1)">
                     &larr;
                 </button>
+
                 <button class="carousel-btn"
-                    aria-label="Next video"
-                    onclick="scrollCarousel('videosCarousel', 1)">
+                        aria-label="Next video"
+                        onclick="scrollCarousel('videosCarousel', 1)">
                     &rarr;
                 </button>
             </div>
         </section>
 
-        <!-- Team Section -->
+
+        <!-- =================================== -->
+        <!-- TEAM -->
+        <!-- =================================== -->
+
         <section>
             <div class="section-header">
                 <h3>Team</h3>
@@ -605,39 +759,67 @@
             <div class="team-container">
 
                 <div class="team-member">
-                    <div class="team-role">Project Lead</div>
-                    <div class="team-name">Mahuel Bunsie</div>
+                    <div class="team-role">
+                        Project Lead · Team 1
+                    </div>
+                    <div class="team-name">
+                        Mahuel Bunsie
+                    </div>
                 </div>
 
                 <div class="team-member">
-                    <div class="team-role">Presenter</div>
-                    <div class="team-name">Lovepreet Singh</div>
+                    <div class="team-role">
+                        Team 1
+                    </div>
+                    <div class="team-name">
+                        Navtej Singh Bawa
+                    </div>
                 </div>
 
                 <div class="team-member">
-                    <div class="team-role">Contributor</div>
-                    <div class="team-name">Daniel Asayesh</div>
+                    <div class="team-role">
+                        Team 1
+                    </div>
+                    <div class="team-name">
+                        Daniel Asayesh
+                    </div>
                 </div>
 
                 <div class="team-member">
-                    <div class="team-role">Contributor</div>
-                    <div class="team-name">Navtej Singh Bawa</div>
+                    <div class="team-role">
+                        Team 2
+                    </div>
+                    <div class="team-name">
+                        Jashan Uppal
+                    </div>
                 </div>
 
                 <div class="team-member">
-                    <div class="team-role">Presenter</div>
-                    <div class="team-name">Aariz Anish Bhamani</div>
+                    <div class="team-role">
+                        Presenter · Team 2
+                    </div>
+                    <div class="team-name">
+                        Lovepreet Singh
+                    </div>
                 </div>
 
                 <div class="team-member">
-                    <div class="team-role">Contributor</div>
-                    <div class="team-name">Jashan Uppal</div>
+                    <div class="team-role">
+                        Presenter · Team 2
+                    </div>
+                    <div class="team-name">
+                        Aariz Anish Bhamani
+                    </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- About Section -->
+
+        <!-- =================================== -->
+        <!-- ABOUT -->
+        <!-- =================================== -->
+
         <section>
             <div class="section-header">
                 <h3>About</h3>
@@ -648,44 +830,59 @@
 
                 <div class="info-item">
                     <h4>Built With</h4>
+
                     <p>
-                        WezTerm and modern web technologies
-                        for showcase and documentation
+                        WezTerm, HTML, CSS, and JavaScript
+                        for project showcase and documentation.
                     </p>
                 </div>
 
                 <div class="info-item">
                     <h4>Purpose</h4>
+
                     <p>
-                        Centralized hub for project reports,
-                        presentations, and team collaboration
+                        A centralized hub for our CISC 322
+                        architectural analysis, enhancement
+                        proposal, reports, presentations,
+                        and team collaboration.
                     </p>
                 </div>
 
                 <div class="info-item">
-                    <h4>Deploy</h4>
-                    <p>Published using GitHub Pages</p>
+                    <h4>Deployment</h4>
+
+                    <p>
+                        Published using GitHub Pages.
+                    </p>
                 </div>
 
             </div>
         </section>
 
-    </div>
+    </main>
 
+
+    <!-- FOOTER -->
     <footer>
-        <p>Coffee Lovers</p>
-        <p>Built with WezTerm</p>
+        <p>Coffee Lovers · Group 20</p>
+        <p>CISC 322 · Queen's University</p>
     </footer>
 
+
+    <!-- CAROUSEL SCRIPT -->
     <script>
         function scrollCarousel(carouselId, direction) {
             const carousel = document.getElementById(carouselId);
 
-            if (!carousel) return;
+            if (!carousel) {
+                return;
+            }
 
-            const item = carousel.querySelector('.carousel-item');
+            const item = carousel.querySelector(".carousel-item");
 
-            if (!item) return;
+            if (!item) {
+                return;
+            }
 
             const itemWidth = item.offsetWidth;
             const gap = 20;
@@ -693,11 +890,10 @@
 
             carousel.scrollBy({
                 left: direction * scrollAmount,
-                behavior: 'smooth'
+                behavior: "smooth"
             });
         }
     </script>
 
 </body>
 </html>
-  
